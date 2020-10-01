@@ -1,0 +1,87 @@
+***
+
+**calculate_escores**<notextile></notextile>*_(X, query, metric=”cosine”, S=None, scale_exp=True, optim_over="cols", ncpu=None, n_chunks=None, make_copy=True)_*
+Calculates the enrichment scores for all features in a dataframe with respect to the cells in the query.
+
+**Arguments**
+**X**: matrix-like object (n_samples, n_features)
+&nbsp;&nbsp;&nbsp;&nbsp;A matrix-like object where rows are samples (i.e. cells) and columns are features (i.e. genes). 
+&nbsp;&nbsp;&nbsp;&nbsp;Accepts pandas dataframes, numpy arrays and scipy CSR matrices.
+**query**: list
+&nbsp;&nbsp;&nbsp;&nbsp;An iterable which contains the names or indices of the reference cells.
+&nbsp;&nbsp;&nbsp;&nbsp;If providing a pandas dataframe, this should be the row names of the cells.
+&nbsp;&nbsp;&nbsp;&nbsp;If proving a numpy array or sparse matrix, these should be the indices.
+**metric**: str, optional
+&nbsp;&nbsp;&nbsp;&nbsp;If S=None, this metric will be used for the calculation of the similarity to the reference cell.
+&nbsp;&nbsp;&nbsp;&nbsp;Available metrics are those included in the sklearn.pairwise_distances and sklearn.metrics.pairwise.pairwise_kernels modules.
+**S**: matrix-like object (n_samples, n_reference_cells), optional
+&nbsp;&nbsp;&nbsp;&nbsp;The similarity matrix where each column represents the distance to the reference cell for each cell in X.
+&nbsp;&nbsp;&nbsp;&nbsp;The columns should be ordered as the cells in query.
+**scale_exp**: boolean
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to scale the expression vectors before enrichment scoring.
+**ncpu**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The number of CPUs to use for parallelization of the enrichment score computations.
+&nbsp;&nbsp;&nbsp;&nbsp;Defaults to the maximum number of CPUs available.
+**optim_over**: “cols” or “rows”
+&nbsp;&nbsp;&nbsp;&nbsp;Choose “cols” if enrichment scores will be computed for many features and “rows” if there  are many reference cells in the query.
+&nbsp;&nbsp;&nbsp;&nbsp;Paralellization over “rows” is only beneficial if sufficient memory is  availble.
+**n_chunks**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The number of chunks to divide the feature matrix into when processing a scipy CSR matrix.
+&nbsp;&nbsp;&nbsp;&nbsp;If memory is limited, choosing a higher number of chunks might be beneficial.
+&nbsp;&nbsp;&nbsp;&nbsp;Defaults to n_features * 0.01 rounded up to the first integer.
+
+**Returns** a pandas dataframe of enrichment scores of size n_features by n_reference_cells.
+
+***
+
+**permute**<notextile></notextile>*_(X, n=100, seed=42, axis=0)_*
+Permutes a dataframe n times.
+
+**Arguments**
+**X**: a matrix-like object
+&nbsp;&nbsp;&nbsp;&nbsp;A matrix-like object where rows are samples (i.e. cells) and columns are features (i.e. genes). 
+&nbsp;&nbsp;&nbsp;&nbsp;Accepts pandas dataframes, numpy arrays and scipy CSR matrices.
+**n**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The number of times to permute the dataframe
+**seed**: int
+&nbsp;&nbsp;&nbsp;&nbsp;Seed for reproducibility
+**axis**: 0 or 1
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to permute the rows or columns of the dataframe.
+&nbsp;&nbsp;&nbsp;&nbsp;0 corresponds to permuting the expression vectors of an expression frame of the size n_cells x n_features.
+
+**Returns** an n-times permuted matrix of shape X.
+
+***
+
+**sig_interval**<notextile></notextile>*_(pscores, n_sds, query=None)_*
+Returns a dictionary {query cell: (lower, upper} of enrichment score significance cut-off below (lower) and above (upper) which the scores are significant at a certain standard deviation (n_sds) away from the mean of the permutation enrichment scores.
+
+**Arguments**
+**pscores**: pandas dataframe
+&nbsp;&nbsp;&nbsp;&nbsp;A pandas dataframe of permutation enrichment scores.
+**n_sds**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The number of standard deviations away from the mean of the pscores at which to declare significance.
+**query**: list-like
+&nbsp;&nbsp;&nbsp;&nbsp;A list of reference cells corresponding to the columns in the pscores dataframe.
+
+**Returns** a dictionary of the shape {cell: (lower, upper)}
+
+***
+
+**feature_set_values**<notextile></notextile>*_(X, sets, combtype)_*
+Combines the feature vectors for all elements in a set
+
+**Arguments**
+**X**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A matrix-like object where rows are samples (i.e. cells) and columns are features (i.e. genes). 
+&nbsp;&nbsp;&nbsp;&nbsp;Accepts numpy arrays and scipy CSR matrices.
+**sets**: iterable of tuples
+&nbsp;&nbsp;&nbsp;&nbsp;An iterable of tuples (i, …, n) where i is the column index of feature 1 and n is the column index of feature n.
+**combtype**: str
+&nbsp;&nbsp;&nbsp;&nbsp;“min” to set the feature set value to be the element-wise minimum of the feature vector
+&nbsp;&nbsp;&nbsp;&nbsp;“max” to set the feature set value to be the element-wise maximum of the feature vector
+&nbsp;&nbsp;&nbsp;&nbsp;“median” to set the feature value to be the element-wise median of the feature vector
+&nbsp;&nbsp;&nbsp;&nbsp;“interaction” to set the feature value to be the element-wise product of feature vectors
+&nbsp;&nbsp;&nbsp;&nbsp;“binary” to set the feature value to 1 if at least one of the features is present and 0 if none are present
+
+**Returns** a matrix-like object (n_samples, sets) of features vectors (columns) for each set in sets.
