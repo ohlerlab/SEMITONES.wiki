@@ -1,0 +1,35 @@
+***
+
+**visualize_cells**<notextile></notextile>*_(EMB, r_cells, figsize=(10, 7), dpi=150)_*
+Show the reference cells in orange on the 2D embedding of the cells.
+
+**Arguments**
+**EMB**: 2D array
+&nbsp;&nbsp;&nbsp;&nbsp;The coordinates of the 2D embedding of the cells in an experiment.
+**r_cells**: list
+&nbsp;&nbsp;&nbsp;&nbsp;A list of (row) indices of the selected reference cells.
+**figsize**: tuple
+&nbsp;&nbsp;&nbsp;&nbsp;The figsize to pass to matplotlib.pyplot.figure()
+**dpi**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The dpi value to pass to matplotlib.pyplot.figure()
+
+**Returns** -
+
+***
+
+**visualize_expressed_gene**<notextile></notextile>*_(X, EMB, gene_idx, figsize=(10, 7), dpi=150)_*
+Visualize the expression of a certain gene in the 2D cell embedding space.
+
+**Arguments**
+**X**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A numpy matrix where rows are cells and columns are features.
+**EMB**: 2D array
+&nbsp;&nbsp;&nbsp;&nbsp;The coordinates of the 2D embedding of the cells in an experiment.
+**gene_idx**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The column index of the gene that is to be visualized.
+**figsize**: tuple
+&nbsp;&nbsp;&nbsp;&nbsp;The figsize to pass to matplotlib.pyplot.figure()
+**dpi**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The dpi value to pass to matplotlib.pyplot.figure()
+
+**Returns** -
