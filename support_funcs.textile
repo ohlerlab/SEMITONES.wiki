@@ -1,0 +1,114 @@
+***
+
+**binarize**<notextile></notextile>*_(X, t=0)_*
+A function to binarize a matrix-like object
+
+**Arguments**
+**X**: matrix-like (n_samples, n_features)
+&nbsp;&nbsp;&nbsp;&nbsp;A matrix like numpy array or sparse matrix.
+**t**: float
+&nbsp;&nbsp;&nbsp;&nbsp;The value above which an entry is 1 (x > t = 1, else 0)
+
+**Returns** a binarized copy of the X
+
+***
+
+**pairwise_similarities**<notextile></notextile>*_(X, query, metric=”euclidean”, knn_metric=None, n_neighbours=None, p=None, metric_params=None)_*
+Returns the similarity matrix of every sample entry in X and the sample entries in the query.
+
+**Arguments**
+**X**: matrix-like (n_samples, n_features)
+&nbsp;&nbsp;&nbsp;&nbsp;A numpy ndarray, pandas dataframe or scripy sparse matrix.
+**query**: list-like
+&nbsp;&nbsp;&nbsp;&nbsp;A list of row identifiers.
+**metric**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The metric to be used for the distance calculations.
+&nbsp;&nbsp;&nbsp;&nbsp;Any metric from sklearn.metrics.pairwise_distances or sklearn.metrics.pairwise.pairwise_kernels is available.
+&nbsp;&nbsp;&nbsp;&nbsp;Alternatively, “knn_jaccard” is implemented, where the jaccard similarity over the kNN-graph is calculated.
+**knn_metric**: str
+&nbsp;&nbsp;&nbsp;&nbsp;If using “knn_jaccard”, the metric to use for knn-graph construction using sklearn.neighbors.kneighbors_graph
+**n_neighbours**: int
+&nbsp;&nbsp;&nbsp;&nbsp;If using “knn_jaccard” the number of nearest neighbours used for kNN-graph construction.
+**p**: int
+&nbsp;&nbsp;&nbsp;&nbsp;If using "knn_jaccard" the power parameter to pass to sklearn.neighbors.kneighbors_graph.
+**metric_params**: dict
+&nbsp;&nbsp;&nbsp;&nbsp;A dictionary of arguments to pass to sklearn.metrics.pairwise_distances or sklearn.metrics.pairwise.pairwise_kernels.
+
+**Returns** a matrix (n_samples, query) of pairwise similarities between all samples and the query samples
+
+***
+
+**sig_bool**<notextile></notextile>*_(scores, cutoffs):_*
+Returns a boolean copy of the enrichment score dataframe where True means a feature (row) is significantly enriched in a reference cell (column).
+
+**Arguments**
+**scores**: pandas dataframe
+&nbsp;&nbsp;&nbsp;&nbsp;A pandas dataframe of enrichment scores obtained from enrichment_scoring.calculate_escores()
+**cutoffs**: dict
+&nbsp;&nbsp;&nbsp;&nbsp;A dictionary of significance cut-offs obtained from enrichment_scoring.sig_interval()
+
+**Returns** a boolean dataframe with each entry indicating significance (True) or non-significance (False).
+
+***
+
+**sig_dictionary**<notextile></notextile>*_(scores, cutoffs, retrieve=”rows”, sign=”both”)_*
+Retrieve either the genes that are significantly enriched in a certain cell (retrieve=”rows”) or the cells in which a feature is significantly enriched (retrieve=”cols”).
+
+**Arguments**
+**scores**: pandas dataframe
+&nbsp;&nbsp;&nbsp;&nbsp;A pandas dataframe of enrichment scores obtained from enrichment_scoring.calculate_escores().
+**cutoffs**: dict
+&nbsp;&nbsp;&nbsp;&nbsp;A dictionary of significance cut-offs obtained from enrichment_scoring.sig_interval()
+**retrieve**: “rows” or “cols”
+&nbsp;&nbsp;&nbsp;&nbsp;If “rows”, a dictionary where keys are cells and values are the features that are significantly enriched in this cell are returned.
+&nbsp;&nbsp;&nbsp;&nbsp;If “cols”, the keys are features and the values are the cells in which these features are significantly enriched.
+**sign**: “positive”, “negative”, or “both”
+&nbsp;&nbsp;&nbsp;&nbsp;If “positive”, only positive enrichment scores will be considered for significance.
+&nbsp;&nbsp;&nbsp;&nbsp;If “negative”, only negative enrichment scores will be considered for significance.
+&nbsp;&nbsp;&nbsp;&nbsp;If “both”, both positive and negative enrichment scores will be considered for significance.
+
+**Returns** a dictionary of {cell: enriched features} if retrieve is “rows” or {feature: cells} if retrieve is “cols”
+
+***
+
+**get_sets**<notextile></notextile>*_(sigs, n, get_list=False)_*
+Get a dictionary of all possible n-element sets from all features in “sigs”.
+
+**Arguments**
+**sigs**: dictionary
+&nbsp;&nbsp;&nbsp;&nbsp;A dictionary of {cell: iterable} where the iterable is an iterable of the elements from which sets should be constructed.
+&nbsp;&nbsp;&nbsp;&nbsp;Could be the output of sig_dictionary() if retrieve=”rows” was used.
+**n**: int
+&nbsp;&nbsp;&nbsp;&nbsp;The number of elements in each set
+**get_list**: boolean
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to return the sets iterable as a list or not
+
+**Returns** a dictionary of {cell: sets} for all keys (cells) in sigs
+
+***
+
+**load_sparse_h5**<notextile></notextile>*_(node, filename)_*
+Load a scipy sparse CSR matrix save in the hdf5 format. Adapted from harryscholes answer @ stackoverflow.
+
+**Arguments**
+**node**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The node identifier used to save the sparse CSR matrix.
+**filename**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The path to the location of the file.
+
+**Returns** a scipy CSR matrix
+
+***
+
+**save_sparse_h5**<notextile></notextile>*_(X, node, filename)**
+Save a scipy sparse CSR matrix. Adapted from harryscholes answer @ stackoverflow.
+
+**Arguments**
+X: scipy CSR matrix
+&nbsp;&nbsp;&nbsp;&nbsp;-
+**node**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The node identifier of the matrix in the hdf5 file.
+**filename**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The path to the location of the file.
+
+**Returns** -
