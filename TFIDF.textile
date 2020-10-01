@@ -1,0 +1,30 @@
+***
+
+**TFIDF**<notextile></notextile>*_(X, tf_type=”term_frequency”, idf_type=”inv_doc_freq”, threshold=0, K=0.5)_*
+This function returns the term frequency-inverse document frequency transformed matrix. Term frequency and inverse document frequency variants are taken from https://en.wikipedia.org/wiki/Tf-idf. In the inverse document frequencies, N is the number of documents (i.e. cells) in the corpus (i.e. dataset) and nt is the number of documents (i.e. cells) in which a term (i.e. gene) appears (i.e is expressed).
+
+**Arguments**
+**X**: matrix-like object (n_samples, n_features)
+&nbsp;&nbsp;&nbsp;&nbsp;An array where the rows are samples (i.e. cells) and the columns are features (i.e. genes or peaks).
+&nbsp;&nbsp;&nbsp;&nbsp;Accepts pandas dataframes, numpy arrays, and scipy compressed sparse row matrix.
+**tf_type**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The name of the term frequency weight type, choose from:
+&nbsp;&nbsp;&nbsp;&nbsp;- "raw": raw counts.
+&nbsp;&nbsp;&nbsp;&nbsp;- "binary": binarized counts using a threshold provided by the "threshold" parameter.
+&nbsp;&nbsp;&nbsp;&nbsp;- "term_frequency": raw counts corrected by document length.
+&nbsp;&nbsp;&nbsp;&nbsp;- "log_norm": log-normalized counts.
+&nbsp;&nbsp;&nbsp;&nbsp;- "k_aug_freq": counts corrected for the maximum count value, prevents bias towards longer documents,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; using the parameter "k" in K + (1 - K) * (frequency / max raw frequency).
+**idf_type**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The name of the inverse document frequency type, choose from:
+&nbsp;&nbsp;&nbsp;&nbsp;- "unary": set the idf to 1
+&nbsp;&nbsp;&nbsp;&nbsp;- "inv_doc_freq": log2(N / nt)
+&nbsp;&nbsp;&nbsp;&nbsp;- "smooth": log2(N / (1 + nt)) + 1
+&nbsp;&nbsp;&nbsp;&nbsp;- "probablistic": log2((N - nt) / nt)
+**threshold**: float
+&nbsp;&nbsp;&nbsp;&nbsp;The binarization cut-off to use if tf_type == "binary".
+&nbsp;&nbsp;&nbsp;&nbsp;Defaults to 0 if tf_type == "binary" and no threhsold is provided.
+**K**: float
+&nbsp;&nbsp;&nbsp;&nbsp;The value of "K" to use if tf_type == "k_aug_freq". Defaults to 0.5.
+
+**Returns** a matrix-like object (n_samples, n_features) of the term frequency-inverse document frequency of each entry in the matrix.
