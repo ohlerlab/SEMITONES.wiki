@@ -15,7 +15,7 @@ Calculates the enrichment scores for all features in a dataframe with respect to
 &nbsp;&nbsp;&nbsp;&nbsp;If S=None, this metric will be used for the calculation of the similarity to the reference cell.
 &nbsp;&nbsp;&nbsp;&nbsp;Available metrics are those included in the sklearn.pairwise_distances and sklearn.metrics.pairwise.pairwise_kernels modules.
 **S**: numpy array (n_samples, n_reference_cells), optional
-&nbsp;&nbsp;&nbsp;&nbsp;The similarity matrix where each column represents the distance to the reference cell for each cell in X.
+&nbsp;&nbsp;&nbsp;&nbsp;The similarity matrix where each column represents the similarity to the reference cell for each cell in X.
 &nbsp;&nbsp;&nbsp;&nbsp;The columns should be ordered as the cells in query.
 **scale_exp**: boolean
 &nbsp;&nbsp;&nbsp;&nbsp;Whether to scale the expression vectors before enrichment scoring.
