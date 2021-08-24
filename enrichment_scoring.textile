@@ -11,7 +11,8 @@ Calculates the enrichment scores for all features in a dataframe with respect to
 &nbsp;&nbsp;&nbsp;&nbsp;An iterable which contains the names or indices of the reference cells.
 &nbsp;&nbsp;&nbsp;&nbsp;If providing a pandas dataframe, this should be the row names of the cells.
 &nbsp;&nbsp;&nbsp;&nbsp;If proving a numpy array or sparse matrix, these should be the indices.
-&nbsp;&nbsp;&nbsp;&nbsp;If providing a matrix S that contains a different metric to rank cells by and X is a dataframe, the strings may be identifiers of the columns in S, even if these do not correspond to any cell (i.e. sample) in X.
+&nbsp;&nbsp;&nbsp;&nbsp;If providing a matrix S that contains a different metric to rank cells by and X is a dataframe, the strings may be identifiers of
+&nbsp;&nbsp;&nbsp;&nbsp; the columns in S, even if these do not correspond to any cell (i.e. sample) in X.
 **metric**: str, optional
 &nbsp;&nbsp;&nbsp;&nbsp;If S=None, this metric will be used for the calculation of the similarity to the reference cell.
 &nbsp;&nbsp;&nbsp;&nbsp;Available metrics are those included in the sklearn.pairwise_distances and sklearn.metrics.pairwise.pairwise_kernels modules.
