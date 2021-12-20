@@ -95,9 +95,9 @@ Computes the p-value with respect to a permutation null for each gene in each re
 
 **Arguments**
 **escores**: matrix-like
-&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
+&nbsp;&nbsp;&nbsp;&nbsp;An np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
 **pscores**: matrix-like
-&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
+&nbsp;&nbsp;&nbsp;&nbsp;An np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
 **mt_cor**: str
 &nbsp;&nbsp;&nbsp;&nbsp;The method by which to perform multiple testing correction.
 **alpha**: float
@@ -113,9 +113,9 @@ Computes the p-value with respect to a permutation null for each gene in each re
 Computes a p-value per gene.
 **Arguments**
 **escores**: matrix-like
-&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column)
+&nbsp;&nbsp;&nbsp;&nbsp;An np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column)
 **pscores**: matrix-like
-&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each permutated gene (row) in each reference cell (column).
+&nbsp;&nbsp;&nbsp;&nbsp;An np.array or pd.DataFrame that contains the enrichment scores for each permutated gene (row) in each reference cell (column).
 **mt_cor**: str
 &nbsp;&nbsp;&nbsp;&nbsp;The method by which to perform multiple testing correction.
 **alpha**: float
