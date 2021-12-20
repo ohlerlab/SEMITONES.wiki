@@ -103,7 +103,24 @@ Computes the p-value with respect to a permutation null for each gene in each re
 **alpha**: float
 &nbsp;&nbsp;&nbsp;&nbsp;Family-wise error rate.
 **ret**: str
-&nbsp;&nbsp;&nbsp;&nbsp;Whether to return p-values ("p"), corrected p-values ("q"),
-&nbsp;&nbsp;&nbsp;&nbsp;or both ("pq"). Defaults to corrected p-values ("q").
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to return p-values ("p"), corrected p-values ("q"), or both ("pq"). Defaults to corrected p-values ("q").
 
 **Returns** a pd.DataFrame of p-values, corrected p-values, or both.
+
+***
+
+**pvals_per_gene**<notextile></notextile>*_(escores, pscores, mt_cor="bonferroni", alpha=0.05)_*
+Computes a p-value per gene.
+**Arguments**
+**escores**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column)
+**pscores**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each permutated gene (row) in each reference cell (column).
+**mt_cor**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The method by which to perform multiple testing correction.
+**alpha**: float
+&nbsp;&nbsp;&nbsp;&nbsp;Family-wise error rate.
+**ret**: str
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to return p-values ("p"), corrected p-values ("q"), or both ("pq"). Defaults to corrected p-values ("q").
+
+**Returns**: a pd.DataFrame of p-values, corrected p-values, or both.
