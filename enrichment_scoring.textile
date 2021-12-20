@@ -87,3 +87,23 @@ Combines the feature vectors for all elements in a set
 &nbsp;&nbsp;&nbsp;&nbsp;“binary” to set the feature value to 1 if at least one of the features is present and 0 if none are present
 
 **Returns** a matrix-like object (n_samples, sets) of features vectors (columns) for each set in sets.
+
+***
+
+**pvals_per_cell**<notextile></notextile>*_(escores, pscores, mt_cor=None, alpha=None, ret=None)_*
+Computes the p-value with respect to a permutation null for each gene in each reference cell.
+
+**Arguments**
+**escores**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
+**pscores**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;A np.array or pd.DataFrame that contains the enrichment scores for each gene (row) in each reference cell (column).
+**mt_cor**: str
+&nbsp;&nbsp;&nbsp;&nbsp;The method by which to perform multiple testing correction.
+**alpha**: float
+&nbsp;&nbsp;&nbsp;&nbsp;Family-wise error rate.
+**ret**: str
+&nbsp;&nbsp;&nbsp;&nbsp;Whether to return p-values ("p"), corrected p-values ("q"),
+&nbsp;&nbsp;&nbsp;&nbsp;or both ("pq"). Defaults to corrected p-values ("q").
+
+**Returns** a pd.DataFrame of p-values, corrected p-values, or both.
