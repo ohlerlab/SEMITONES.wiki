@@ -13,6 +13,19 @@ Creates a figure widget to manually select cells from a 2D UMAP embedding.
 
 ***
 
+**from_gui_3d**<notextile></notextile>*_(umap, figsize=(1500, 1500))_*
+Creates a figure widget to manually select cells from a 3D UMAP embedding.
+
+**Arguments**
+**umap**: matrix-like
+&nbsp;&nbsp;&nbsp;&nbsp;The input coordinates of the 3D UMAP representation of the cells in a sample.
+**figsize**: (int, int)
+&nbsp;&nbsp;&nbsp;&nbsp;The size of a figure to pass to the plotly graph_object.
+
+**Returns** a plotly graph_object
+
+***
+
 **get_cells_from_gui**<notextile></notextile>*_(fig)_*
 Returns the cells selected in from_gui()
 
